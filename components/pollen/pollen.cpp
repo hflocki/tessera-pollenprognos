@@ -8,6 +8,16 @@
 
 namespace esphome::pollen {
 
+// Sorts a few items, keeping the order of equal ones: an insertion sort, much smaller in flash than std::stable_sort.
+template<typename T, typename Less> static void sort_stable(T *items, int count, Less less) {
+  for (int i = 1; i < count; ++i) {
+    T item = items[i];
+    int j = i;
+    for (; j > 0 && less(item, items[j - 1]); --j) items[j] = items[j - 1];
+    items[j] = item;
+  }
+}
+
 using tessera::Font;
 using tessera::Tone;
 namespace ui = tessera::ui;
@@ -171,7 +181,7 @@ class BarsTile : public tessera::Tile {
       items[count++] = it;
     }
     if (sort_)
-      std::stable_sort(items, items + count, [](const Item &x, const Item &y) {
+      sort_stable(items, count, [](const Item &x, const Item &y) {
         return x.step[0] != y.step[0] ? x.step[0] > y.step[0] : x.most > y.most;
       });
 
@@ -381,7 +391,7 @@ class CirclesTile : public tessera::Tile {
       items[count++] = it;
     }
     if (sort_)
-      std::stable_sort(items, items + count, [](const Item &x, const Item &y) {
+      sort_stable(items, count, [](const Item &x, const Item &y) {
         return x.step[0] != y.step[0] ? x.step[0] > y.step[0] : x.most > y.most;
       });
 

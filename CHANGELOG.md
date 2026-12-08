@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.3
+- Smaller firmware: the list is sorted with a small sort of its own instead of std::stable_sort, which saves a few KB
+  of flash, so the plugin fits better on 4 MB screens (CYD).
+
 ## 1.2.2
 - Without words under the circles, no empty word lies under the last row.
 
