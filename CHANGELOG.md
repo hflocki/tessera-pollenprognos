@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.4
+- Names and icons switch to the new colours at once when the screen changes between light and dark, instead of
+  staying too faint until the next update (seen on large screens that keep their pages).
+
 ## 1.2.3
 - Smaller firmware: the list is sorted with a small sort of its own instead of std::stable_sort, which saves a few KB
   of flash, so the plugin fits better on 4 MB screens (CYD).

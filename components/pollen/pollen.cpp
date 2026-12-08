@@ -212,7 +212,9 @@ class BarsTile : public tessera::Tile {
     for (int d = 0; d < days_; ++d)
       if (head_[d]) ui::set_color(head_[d], theme::MUTED);
     ui::set_color(note_, theme::MUTED);
-    // Everything else takes its colour on every tick.
+    // The rows take their colours when painted: paint them again at once, so a page that is kept (not built anew)
+    // does not wait for the next tick with the old look's colours.
+    on_tick(0);
   }
 
  private:
@@ -439,7 +441,9 @@ class CirclesTile : public tessera::Tile {
     for (int d = 0; d < days_; ++d)
       if (head_[d]) ui::set_color(head_[d], theme::MUTED);
     ui::set_color(note_, theme::MUTED);
-    // The rings and icons take their colours on every tick.
+    // The rings, icons and names take their colours when painted: paint them again at once, so a page that is kept (not built anew)
+    // does not wait for the next tick with the old look's colours.
+    on_tick(0);
   }
 
  private:
